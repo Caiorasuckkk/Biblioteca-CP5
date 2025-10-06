@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head th:replace="fragments :: head('Empréstimos Ativos')"></head>
+<body>
+<header th:replace="fragments :: header"></header>
+<main class="container">
+    <div class="topbar">
+        <h2>Empréstimos Ativos</h2>
+        <a class="btn" th:href="@{/emprestimos/novo}">Novo Empréstimo</a>
+    </div>
+    <table>
+        <thead>
+        <tr>
+            <th>ID</th><th>Livro</th><th>Usuário</th>
+            <th>Retirada</th><th>Previsto</th><th>Ações</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="e : ${emprestimos}">
+            <td th:text="${e.id}">1</td>
+            <td th:text="${e.livro.titulo}">Livro</td>
+            <td th:text="${e.usuario.nome}">Usuário</td>
+            <td th:text="${e.dataRetirada}">2025-10-01</td>
+            <td th:text="${e.dataPrevistaDevolucao}">2025-10-10</td>
+            <td>
+                <form th:action="@{|/emprestimos/${e.id}/devolver|}" method="post" style="display:inline">
+                    <button class="btn btn-sm">Registrar Devolução</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="fragments :: footer"></footer>
+</body>
+</html>

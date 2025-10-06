@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head th:replace="fragments :: head('Livro')"></head>
+<body>
+<header th:replace="fragments :: header"></header>
+<main class="container">
+    <h2 th:text="${livro.id} != null ? 'Editar Livro' : 'Novo Livro'">Novo Livro</h2>
+    <form th:action="${livro.id} != null ? @{'/livros/' + ${livro.id}} : @{/livros}" th:object="${livro}" method="post" class="form">
+        <div class="field">
+            <label>Título</label>
+            <input type="text" th:field="*{titulo}"/>
+            <small class="error" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></small>
+        </div>
+        <div class="field">
+            <label>Autor</label>
+            <input type="text" th:field="*{autor}"/>
+            <small class="error" th:if="${#fields.hasErrors('autor')}" th:errors="*{autor}"></small>
+        </div>
+        <div class="field">
+            <label>Ano de Publicação</label>
+            <input type="number" th:field="*{anoPublicacao}"/>
+        </div>
+        <div class="field" th:if="${livro.id != null}">
+            <label>Status</label>
+            <select th:field="*{status}">
+                <option th:value="DISPONIVEL">DISPONÍVEL</option>
+                <option th:value="EMPRESTADO">EMPRESTADO</option>
+            </select>
+        </div>
+        <button class="btn">Salvar</button>
+        <a class="btn btn-secondary" th:href="@{/livros}">Cancelar</a>
+    </form>
+</main>
+<footer th:replace="fragments :: footer"></footer>
+</body>
+</html>

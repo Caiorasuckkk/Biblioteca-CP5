@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head th:replace="fragments :: head('Usuários')"></head>
+<body>
+<header th:replace="fragments :: header"></header>
+<main class="container">
+    <div class="topbar">
+        <h2>Usuários</h2>
+        <a class="btn" th:href="@{/usuarios/novo}">Novo Usuário</a>
+    </div>
+    <table>
+        <thead><tr><th>ID</th><th>Nome</th><th>E-mail</th></tr></thead>
+        <tbody>
+        <tr th:each="u : ${usuarios}">
+            <td th:text="${u.id}">1</td>
+            <td th:text="${u.nome}">Fulano</td>
+            <td th:text="${u.email}">fulano@ex.com</td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="fragments :: footer"></footer>
+</body>
+</html>

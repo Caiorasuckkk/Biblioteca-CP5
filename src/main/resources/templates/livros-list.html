@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head th:replace="fragments :: head('Livros')"></head>
+<body>
+<header th:replace="fragments :: header"></header>
+<main class="container">
+    <div class="topbar">
+        <h2>Livros</h2>
+        <a class="btn" th:href="@{/livros/novo}">Novo Livro</a>
+    </div>
+
+    <table>
+        <thead>
+        <tr><th>ID</th><th>Título</th><th>Autor</th><th>Ano</th><th>Status</th><th>Ações</th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="livro : ${livros}">
+            <td th:text="${livro.id}">1</td>
+            <td th:text="${livro.titulo}">Título</td>
+            <td th:text="${livro.autor}">Autor</td>
+            <td th:text="${livro.anoPublicacao}">2020</td>
+            <td th:text="${livro.status}">DISPONIVEL</td>
+            <td>
+                <a class="btn btn-sm" th:href="@{|/livros/${livro.id}/editar|}">Editar</a>
+                <form th:action="@{|/livros/${livro.id}/excluir|}" method="post" style="display:inline">
+                    <button class="btn btn-sm btn-danger" onclick="return confirm('Excluir livro?')">Excluir</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</main>
+<footer th:replace="fragments :: footer"></footer>
+</body>
+</html>

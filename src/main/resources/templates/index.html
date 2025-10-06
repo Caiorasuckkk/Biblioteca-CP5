@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="pt-br">
+<head th:replace="fragments :: head('Biblioteca')"></head>
+<body>
+<header th:replace="fragments :: header"></header>
+<main class="container">
+    <h1>Biblioteca Comunitária</h1>
+    <p>Gerencie livros, usuários e empréstimos.</p>
+    <div class="grid">
+        <a class="card" th:href="@{/livros}">Gerenciar Livros</a>
+        <a class="card" th:href="@{/usuarios}">Gerenciar Usuários</a>
+        <a class="card" th:href="@{/emprestimos}">Empréstimos Ativos</a>
+        <a class="card" th:href="@{/emprestimos/novo}">Novo Empréstimo</a>
+    </div>
+</main>
+<footer th:replace="fragments :: footer"></footer>
+</body>
+</html>
